@@ -1,0 +1,39 @@
+name: "ZeroClaw"
+version: "0.7.3"
+slug: "zeroclaw"
+description: >-
+  Personal AI assistant — runs ZeroClaw as a persistent background service.
+  Access the gateway and web UI on port 42617.
+url: "https://github.com/zeroclaw-labs/zeroclaw"
+arch:
+  - amd64
+  - aarch64
+
+init: false
+startup: application
+
+# Expose ZeroClaw's gateway port to the host
+ports:
+  42617/tcp: 42617
+
+# Persistent data volume — ZeroClaw stores config and memory here
+map:
+  - type: data
+    read_only: false
+
+# User-configurable options (accessible in HA addon settings UI)
+# NOTE: these are only read on first install to bootstrap config.
+# After first run, edit provider settings via the ZeroClaw web UI at :42617.
+options:
+  log_level: "info"
+  provider: "openai-compatible"
+  provider_base_url: "https://api.example.com/v1"
+  api_key: "sk-your-api-key-here"
+  model: "claude-opus-4-7"
+
+schema:
+  log_level: "list(trace|debug|info|warn|error)"
+  provider: "list(openai-compatible|anthropic|openai|ollama|openrouter|gemini|azure-openai)"
+  provider_base_url: str?
+  api_key: str?
+  model: str
